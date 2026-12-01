@@ -79,7 +79,8 @@ const projectsData = [
     tech: ["Python", "PyThaiNLP", "Streamlit", "NLP"],
     description: "An eight-step NLP pipeline that converts informal Thai slang and repeated text into standard Thai, with real-time intent classification.",
     github: "https://github.com/similannaps",
-    demoUrl: "https://similanna-chatlert.streamlit.app/?embed=true",
+    demoUrl: "https://chatlert-nlp.vercel.app/",
+    originalDemoUrl: "https://similanna-chatlert.streamlit.app/?embed=true",
     youtubeUrl: "https://youtu.be/o5qS3uqPeE4?si=L4YjuZNjU-Cft0qg",
     hasLiveDemo: true,
   },
@@ -115,7 +116,11 @@ const projectsData = [
   },
 ];
 
-const certificatesData = [
+const certificatesData: { title: string; issuer: string; date: string; images: string[]; verifyUrl?: string }[] = [
+  { title: "C for Everyone, Part 1: Programming Fundamentals", issuer: "University of California, Santa Cruz (Coursera)", date: "Nov 21, 2026", verifyUrl: "https://coursera.org/verify/TB7NKBT77KQ3", images: ["/cert_c_everyone_1.png"] },
+  { title: "C for Everyone, Part 2: Structured Programming", issuer: "University of California, Santa Cruz (Coursera)", date: "Nov 20, 2026", verifyUrl: "https://coursera.org/verify/IFP1ZKO2BGNB", images: ["/cert_c_everyone_2.png"] },
+  { title: "Algorithmic Thinking (Part 2)", issuer: "Rice University (Coursera)", date: "Nov 20, 2026", verifyUrl: "https://coursera.org/verify/H85GV3U4XMDP", images: ["/cert_algorithmic_thinking_2.png"] },
+  { title: "Algorithmic Thinking (Part 1)", issuer: "Rice University (Coursera)", date: "Nov 18, 2026", verifyUrl: "https://coursera.org/verify/LC0ORC3ERJ4Z", images: ["/cert_algorithmic_thinking_1.png"] },
   { title: "Super AI Engineer Season 6 (English)", issuer: "AIAT (Super AI Engineer)", date: "2026", images: ["/certificate_superai.ss6_eng.png"] },
   { title: "Super AI Engineer Season 6 (Parts 1–3)", issuer: "AIAT (Super AI Engineer)", date: "2026", images: ["/certificate_superai1.png", "/certificate_superai2.png", "/certificate_superai3.png"] },
   { title: "12-hour AI Learning Modules", issuer: "AIClassASEAN.org / AI Ready ASEAN", date: "2026", images: ["/certificate_AIReadyASEAN.png"] },
@@ -347,7 +352,12 @@ export default function PortfolioMain() {
                         <Play className="h-3.5 w-3.5 fill-current" /> Watch video
                       </a>
                     )}
-                    {project.hasLiveDemo ? (
+                    {"originalDemoUrl" in project && project.originalDemoUrl && (
+                      <a href={project.originalDemoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 hover:border-cyan-300/50 hover:text-cyan-100">Original version <ArrowUpRight className="h-3 w-3" /></a>
+                    )}
+                    {project.id === "chatlert" ? (
+                      <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-md border border-cyan-400/50 bg-cyan-400/10 px-3 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-400/20">Latest version <ArrowUpRight className="h-3 w-3" /></a>
+                    ) : project.hasLiveDemo ? (
                       <button onClick={() => setActiveDemo({ title: project.title, url: project.demoUrl })} className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 transition duration-300 hover:border-cyan-300/50 hover:bg-cyan-300/5 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
                         <Play className="h-3.5 w-3.5" /> Live demo
                       </button>
@@ -375,8 +385,9 @@ export default function PortfolioMain() {
                 <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
                   <h3 className="text-sm font-semibold leading-5 text-slate-100">{certificate.title}</h3>
                   <p className="mt-1.5 text-xs leading-5 text-slate-400">{certificate.issuer}</p>
-                  <div className="mt-auto flex items-center justify-between border-t border-slate-800 pt-3">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
                     <span className="text-xs text-slate-500">{certificate.date}</span>
+                    {certificate.verifyUrl && <a href={certificate.verifyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-cyan-200 hover:text-cyan-100">Verify <ArrowUpRight className="h-3.5 w-3.5" /></a>}
                     {certificate.images.length > 0 && <button type="button" onClick={() => openGallery(certificate.title, certificate.images)} className="inline-flex items-center gap-1 text-xs text-cyan-200 transition-colors hover:text-cyan-100"><Eye className="h-3.5 w-3.5" /> View{certificate.images.length > 1 ? ` all ${certificate.images.length}` : ""}</button>}
                   </div>
                 </div>
