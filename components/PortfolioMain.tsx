@@ -116,11 +116,9 @@ const projectsData = [
   },
 ];
 
-const certificatesData: { title: string; issuer: string; date: string; images: string[]; verifyUrl?: string }[] = [
-  { title: "C for Everyone, Part 1: Programming Fundamentals", issuer: "University of California, Santa Cruz (Coursera)", date: "Nov 21, 2026", verifyUrl: "https://coursera.org/verify/TB7NKBT77KQ3", images: ["/cert_c_everyone_1.png"] },
-  { title: "C for Everyone, Part 2: Structured Programming", issuer: "University of California, Santa Cruz (Coursera)", date: "Nov 20, 2026", verifyUrl: "https://coursera.org/verify/IFP1ZKO2BGNB", images: ["/cert_c_everyone_2.png"] },
-  { title: "Algorithmic Thinking (Part 2)", issuer: "Rice University (Coursera)", date: "Nov 20, 2026", verifyUrl: "https://coursera.org/verify/H85GV3U4XMDP", images: ["/cert_algorithmic_thinking_2.png"] },
-  { title: "Algorithmic Thinking (Part 1)", issuer: "Rice University (Coursera)", date: "Nov 18, 2026", verifyUrl: "https://coursera.org/verify/LC0ORC3ERJ4Z", images: ["/cert_algorithmic_thinking_1.png"] },
+const certificatesData: { title: string; issuer: string; date: string; images: string[] }[] = [
+  { title: "C for Everyone (Parts 1–2)", issuer: "University of California, Santa Cruz (Coursera)", date: "November 2026", images: ["/cert_c_everyone_1.png", "/cert_c_everyone_2.png"] },
+  { title: "Algorithmic Thinking (Parts 1–2)", issuer: "Rice University (Coursera)", date: "November 2026", images: ["/cert_algorithmic_thinking_1.png", "/cert_algorithmic_thinking_2.png"] },
   { title: "Super AI Engineer Season 6 (English)", issuer: "AIAT (Super AI Engineer)", date: "2026", images: ["/certificate_superai.ss6_eng.png"] },
   { title: "Super AI Engineer Season 6 (Parts 1–3)", issuer: "AIAT (Super AI Engineer)", date: "2026", images: ["/certificate_superai1.png", "/certificate_superai2.png", "/certificate_superai3.png"] },
   { title: "12-hour AI Learning Modules", issuer: "AIClassASEAN.org / AI Ready ASEAN", date: "2026", images: ["/certificate_AIReadyASEAN.png"] },
@@ -387,7 +385,6 @@ export default function PortfolioMain() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-400">{certificate.issuer}</p>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
                     <span className="text-xs text-slate-500">{certificate.date}</span>
-                    {certificate.verifyUrl && <a href={certificate.verifyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-cyan-200 hover:text-cyan-100">Verify <ArrowUpRight className="h-3.5 w-3.5" /></a>}
                     {certificate.images.length > 0 && <button type="button" onClick={() => openGallery(certificate.title, certificate.images)} className="inline-flex items-center gap-1 text-xs text-cyan-200 transition-colors hover:text-cyan-100"><Eye className="h-3.5 w-3.5" /> View{certificate.images.length > 1 ? ` all ${certificate.images.length}` : ""}</button>}
                   </div>
                 </div>
